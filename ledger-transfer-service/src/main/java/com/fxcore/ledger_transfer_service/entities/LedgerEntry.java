@@ -3,6 +3,8 @@ package com.fxcore.ledger_transfer_service.entities;
 import com.fxcore.ledger_transfer_service.Enums.EntryType;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.OffsetDateTime;
 import java.util.UUID;
@@ -34,6 +36,7 @@ public class LedgerEntry {
     @Column(name = "amount", nullable = false)
     private Long amount;
 
+    @JdbcTypeCode(SqlTypes.CHAR)
     @Column(name = "currency", nullable = false, length = 3)
     private String currency;
 

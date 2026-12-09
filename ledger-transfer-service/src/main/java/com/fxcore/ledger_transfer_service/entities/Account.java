@@ -3,6 +3,8 @@ package com.fxcore.ledger_transfer_service.entities;
 import com.fxcore.ledger_transfer_service.Enums.AccountStatus;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.OffsetDateTime;
 import java.util.UUID;
@@ -23,6 +25,7 @@ public class Account {
     @Column(name = "holder_name", nullable = false, length = 150)
     private String holderName;
 
+    @JdbcTypeCode(SqlTypes.CHAR)
     @Column(name = "currency", nullable = false, length = 3)
     private String currency;
 

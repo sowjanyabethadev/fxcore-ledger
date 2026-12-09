@@ -4,7 +4,9 @@ import com.fxcore.ledger_transfer_service.Enums.RiskStatus;
 import com.fxcore.ledger_transfer_service.Enums.TransferStatus;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.annotations.UpdateTimestamp;
+import org.hibernate.type.SqlTypes;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
@@ -33,12 +35,14 @@ public class Transfer {
     @Column(name = "source_amount", nullable = false)
     private Long sourceAmount;
 
+    @JdbcTypeCode(SqlTypes.CHAR)
     @Column(name = "source_currency", nullable = false, length = 3)
     private String sourceCurrency;
 
     @Column(name = "target_amount", nullable = false)
     private Long targetAmount;
 
+    @JdbcTypeCode(SqlTypes.CHAR)
     @Column(name = "target_currency", nullable = false, length = 3)
     private String targetCurrency;
 
